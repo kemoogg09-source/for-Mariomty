@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mariam ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    margin-bottom:10px;
+    animation: fadeIn 2s ease;
+}
+
+p{
+    color:white;
+    font-size:1.2rem;
+    margin-bottom:30px;
+}
+
+.gallery{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.photo{
+    width:220px;
+    height:280px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    animation: float 4s ease-in-out infinite;
+}
+
+.photo:nth-child(2){
+    animation-delay:1s;
+}
+
+.photo:nth-child(3){
+    animation-delay:2s;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: hearts 6s linear infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes hearts{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Mariam ❤️</h1>
+
+    <p>
+        I love you.<br>
+        You make every day brighter.<br>
+        Thank you for being in my life.
+    </p>
+
+    <div class="gallery">
+        <div class="photo">
+            <img src="photo1.jpg">
+        </div>
+
+        <div class="photo">
+            <img src="photo2.jpg">
+        </div>
+
+        <div class="photo">
+            <img src="photo3.jpg">
+        </div>
+    </div>
+</div>
+
+<script>
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
